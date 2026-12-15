@@ -1,0 +1,64 @@
+name: Build APEX XI v2.0 APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build APEX XI v2.0 APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Prepare Output APK
+        run: |
+          mkdir -p release_out
+          cp app/build/outputs/apk/debug/app-debug.apk release_out/APEX-XI-v2.0.apk
+          ls -lh release_out/APEX-XI-v2.0.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: APEX-XI-v2.0-APK
+          path: release_out/APEX-XI-v2.0.apk
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0-${{ github.run_number }}
+          name: APEX XI v2.0 (Build #${{ github.run_number }})
+          body: |
+            ⚽ **APEX XI v2.0 — Football Dynasty 27**
+            تم التطوير بواسطة **محمد طارق**
+
+            ### أبرز إصلاحات وتحسينات النسخة التانية (v2.0):
+            - إصلاح كامل لحواف الشاشة وأزرار أندرويد 15/16 وتكبير العناصر (Safe Area + textZoom=100)
+            - أنيميشن **Walkout سينمائي حقيقي من 4 مراحل** (شعاع الندرة ← الجنسية ← المركز ← شعار النادي ← انفجار الكارت) + صوتيات Web Audio
+            - لاعب واحد واضح في كل باكج بدون لخبطة الكروت المكررة
+            - دوريات كاملة وحقيقية (20 نادي في الإسباني بريال مدريد، 20 في الإنجليزي، 20 في الإيطالي، 20 في المصري، 18 في السعودي والألماني والفرنسي — ذهاب وإياب!)
+            - بطولات قارية واقعية 100% (دوري أبطال أفريقيا بفرق أفريقيا فقط، وأبطال أوروبا بفرق أوروبا فقط!) مع نظام خروج مغلوب من 3 أدوار
+            - سد جليتش تخطي سريع والعملات اللانهائية في المسيرة (فصل ميزانية النادي عن عملات الباكجات)
+            - إصلاح تداخل الأسماء (حارس باهيا رجع 73 والظاهرة رونالدو 96 في مكانه الصح!)
+            - كاش حقيقي وملموس للشعارات الأساسية أثناء شاشة التحميل الأولى
+          files: release_out/APEX-XI-v2.0.apk

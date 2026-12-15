@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>APEX XI v2.0 — Football Dynasty 27</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 1. REAL FIRST-RUN RESOURCE PRELOADER -->
+  <div id="preloader-screen" class="fullscreen-overlay active">
+    <div class="preloader-box">
+      <img src="img/apex_icon.png" alt="APEX XI" class="splash-logo" />
+      <h1 class="splash-title">APEX <span>XI</span></h1>
+      <p class="splash-sub">FOOTBALL DYNASTY 27 • V2.0</p>
+      <div class="dev-pill">تم التطوير بواسطة <strong>محمد طارق</strong></div>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <span id="preload-status">جاري تحميل قاعدة البيانات...</span>
+          <strong id="preload-pct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="preload-bar" class="progress-fill" style="width:0%"></div>
+        </div>
+        <div id="preload-detail" class="preload-detail">تجهيز الملفات المدمجة...</div>
+        <ul class="preload-steps" id="preload-steps">
+          <li data-step="core"><span class="dot"></span> فهرسة لاعبي FC 27 والأساطير والبرايم (21,878)</li>
+          <li data-step="clubs"><span class="dot"></span> تجهيز شعارات الأندية العالمية والعربية (3,016)</li>
+          <li data-step="comps"><span class="dot"></span> تجهيز شعارات الدوريات والبطولات (239)</li>
+          <li data-step="world"><span class="dot"></span> ربط موسوعة لاعبي العالم (59,427)</li>
+          <li data-step="cache"><span class="dot"></span> تحميل وتخزين الشعارات الأساسية في الكاش الدائم</li>
+        </ul>
+        <button id="btn-skip-cache" class="btn-secondary btn-full hidden" style="margin-top:10px;padding:8px;font-size:12px;">متابعة الآن وإكمال الكاش في الخلفية ⏭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PROFILE ONBOARDING -->
+  <div id="onboarding-screen" class="fullscreen-overlay">
+    <div class="onboard-box">
+      <div class="onboard-head">
+        <img src="img/apex_icon.png" alt="APEX XI" class="onboard-icon" />
+        <h2>أهلاً بك في APEX XI v2.0</h2>
+        <p>اختر اسمك كمدرب وشعار ناديك — اسمك هيظهر في كل الأطوار وبطاقة الإنجازات.</p>
+      </div>
+      <div class="form-group">
+        <label for="onboard-name">اسم المدرب</label>
+        <input id="onboard-name" type="text" maxlength="24" placeholder="اكتب اسمك هنا..." autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="onboard-club-search">ابحث واختر شعار ناديك</label>
+        <input id="onboard-club-search" type="text" placeholder="Barcelona, Real Madrid, Al Ahly, Juventus..." autocomplete="off" />
+        <div id="onboard-club-grid" class="club-pick-grid"></div>
+      </div>
+      <button id="btn-finish-onboard" class="btn-primary btn-lg">ابدأ المسيرة واستلم تشكيلتك ⚡</button>
+      <p class="tiny-credit">APEX XI v2.0 • تم التطوير بواسطة محمد طارق</p>
+    </div>
+  </div>
+
+  <!-- 3. MAIN APP SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- COMPACT TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-profile" id="btn-open-profile">
+        <img id="top-club-logo" class="top-crest" alt="" />
+        <div class="top-meta">
+          <span id="top-manager-name" class="top-name">المدرب</span>
+          <span id="top-club-name" class="top-sub">APEX XI</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="currency-chip" id="btn-open-exchange" title="صرافة العملات">
+          <span class="c-coin">🪙<b id="top-coins">0</b></span>
+          <span class="c-sep"></span>
+          <span class="c-gem">💎<b id="top-gems">0</b></span>
+        </button>
+        <button class="icon-btn gold-btn" id="btn-showcase" title="بطاقة الإنجازات">📸</button>
+        <button class="icon-btn" id="btn-sound" title="الصوت">🔊</button>
+        <button class="icon-btn" id="btn-settings" title="الإعدادات">⚙️</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT VIEWPORT -->
+    <main class="main-view" id="main-view">
+
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="tab-page active">
+        <div class="hero-card">
+          <div class="hero-top">
+            <div class="hero-club-wrap">
+              <img id="home-club-logo" class="hero-crest" alt="" />
+              <div class="min0">
+                <div class="badge-emerald">المدير الفني</div>
+                <h2 id="home-manager-name" class="hero-name">—</h2>
+                <div id="home-club-label" class="hero-club">—</div>
+              </div>
+            </div>
+            <div class="hero-ovr-ring">
+              <span class="ovr-num" id="home-team-ovr">0</span>
+              <span class="ovr-lbl">OVR</span>
+            </div>
+          </div>
+          <div class="hero-stats-row">
+            <div class="h-stat"><b id="home-chem">0</b><span>الكيمياء</span></div>
+            <div class="h-stat"><b id="home-club-count">0</b><span>بطاقاتك</span></div>
+            <div class="h-stat"><b id="home-wins">0</b><span>انتصارات</span></div>
+            <div class="h-stat"><b id="home-trophies">0</b><span>بطولات 🏆</span></div>
+          </div>
+          <div class="hero-cta-row">
+            <button class="btn-primary" data-goto="tab-packs">فتح باكج 🎴</button>
+            <button class="btn-secondary" data-goto="tab-career">وضع المسيرة 🏟️</button>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <button class="q-tile" data-goto="tab-squad">
+            <span class="q-ico">⚽</span>
+            <b>التشكيلة والملعب</b>
+            <small>6 خطط + بطولات حقيقية</small>
+          </button>
+          <button class="q-tile" id="home-btn-exchange">
+            <span class="q-ico">💱</span>
+            <b>صرافة العملات</b>
+            <small>حوّل الكوينز ⇄ الجواهر</small>
+          </button>
+          <button class="q-tile" id="home-btn-showcase">
+            <span class="q-ico">📸</span>
+            <b>بطاقة الإنجازات</b>
+            <small>بوستر HD لتشكيلتك</small>
+          </button>
+          <button class="q-tile" data-goto="tab-comps">
+            <span class="q-ico">🌍</span>
+            <b>موسوعة 81K</b>
+            <small>كل اللاعبين والأندية</small>
+          </button>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h3>مكافأة الدخول اليومي 🎁</h3>
+            <span class="pill-gold" id="daily-status">جاهزة</span>
+          </div>
+          <p class="muted-sm">استلم مكافأتك اليومية المجانية أو العب ماتشات 2D وبطولات لكسب العملات.</p>
+          <button id="btn-claim-daily" class="btn-gold btn-full">استلم 2,000 🪙 + 20 💎</button>
+        </div>
+
+        <div class="section-card db-banner">
+          <div class="section-head">
+            <h3>قاعدة البيانات المنقّاة (V2.0)</h3>
+            <span class="pill-emerald">صفر تداخل ✓</span>
+          </div>
+          <div class="db-metrics">
+            <div><b id="db-total-players">81,305</b><span>لاعب حقيقي</span></div>
+            <div><b id="db-total-icons">167</b><span>أسطورة Icon</span></div>
+            <div><b id="db-total-clubs">3,016</b><span>شعار نادي</span></div>
+            <div><b id="db-total-comps">239</b><span>بطولة ودوري</span></div>
+          </div>
+          <div class="dev-footer-inline">تم التطوير بواسطة <b>محمد طارق</b> • حفظ تلقائي صامت</div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PACKS (SINGLE HERO WALKOUT PER PACK!) -->
+      <section id="tab-packs" class="tab-page">
+        <div class="page-header">
+          <div class="min0">
+            <h2>متجر الباكجات 🎴</h2>
+            <p class="muted-sm">كل باكج = بطاقة واحدة بأنيميشن Walkout سينمائي كامل!</p>
+          </div>
+          <button class="btn-chip-gold" id="packs-btn-exchange">💱 الصرافة</button>
+        </div>
+
+        <div class="packs-grid">
+          <div class="pack-card pack-common">
+            <div class="pack-top-row">
+              <div class="pack-badge">عام • COMMON</div>
+              <span class="pack-drop-tag">1 لاعب</span>
+            </div>
+            <h3>باكج المواهب العام</h3>
+            <p>لاعب واحد من قاعدة العالم وFC 27 مع فرصة 20% للاعب نادر و2% لنجم أسطوري.</p>
+            <div class="pack-odds">OVR 61–74 • فرصة نادر 20% • أسطوري 2%</div>
+            <button class="btn-pack" data-pack="common" data-pay="coins">افتح بـ 800 🪙</button>
+          </div>
+
+          <div class="pack-card pack-rare">
+            <div class="pack-top-row">
+              <div class="pack-badge">نادر • RARE</div>
+              <span class="pack-drop-tag">1 لاعب • 75+</span>
+            </div>
+            <h3>باكج النجوم النادر</h3>
+            <p>مضمون لاعب نادر (75–83) مع فرصة 24% لـ Walkout أسطوري (84+) و5% لـ Icon/Prime.</p>
+            <div class="pack-odds">مضمون 75+ • فرصة أسطوري 24%</div>
+            <div class="pack-btn-row">
+              <button class="btn-pack" data-pack="rare" data-pay="coins">2,500 🪙</button>
+              <button class="btn-pack btn-pack-gem" data-pack="rare" data-pay="gems">25 💎</button>
+            </div>
+          </div>
+
+          <div class="pack-card pack-legendary">
+            <div class="pack-top-row">
+              <div class="pack-badge">أسطوري • LEGENDARY</div>
+              <span class="pack-drop-tag">WALKOUT مضمون</span>
+            </div>
+            <h3>باكج النخبة الأسطوري ⚡</h3>
+            <p>Walkout مضمون 100%! نجم أسطوري 84+ أو فرصة 30% لأسطورة Icon أو نسخة Prime.</p>
+            <div class="pack-odds">مضمون 84+ • فرصة Icon/Prime 30%</div>
+            <div class="pack-btn-row">
+              <button class="btn-pack" data-pack="legendary" data-pay="coins">7,500 🪙</button>
+              <button class="btn-pack btn-pack-gem" data-pack="legendary" data-pay="gems">70 💎</button>
+            </div>
+          </div>
+
+          <div class="pack-card pack-prime">
+            <div class="pack-top-row">
+              <div class="pack-badge">أساطير وبرايم • ICON &amp; PRIME</div>
+              <span class="pack-drop-tag">👑 مضمون</span>
+            </div>
+            <h3>باكج الأساطير والبرايم 👑</h3>
+            <p>مضمون 100% أسطورة من الـ 167 Icon أو نسخة Prime Flashback (سانشيز 17، ميسي 15، رونالدو 17، صلاح 18...)</p>
+            <div class="pack-odds">مضمون ICON أو PRIME (OVR 86–98)</div>
+            <div class="pack-btn-row">
+              <button class="btn-pack btn-pack-gold" data-pack="prime" data-pay="gems">135 💎</button>
+              <button class="btn-pack" data-pack="prime" data-pay="coins">14,000 🪙</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h3>آخر الكروت المنضمة لناديك</h3>
+            <span class="muted-sm" id="club-inv-count" style="margin:0;">0 كارت</span>
+          </div>
+          <div id="recent-pulls-strip" class="cards-hscroll"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SQUAD & 2D PITCH + REAL CONTINENTAL CUPS -->
+      <section id="tab-squad" class="tab-page">
+        <div class="squad-toolbar">
+          <div class="squad-pills">
+            <span class="stat-pill">OVR <b id="squad-ovr">0</b></span>
+            <span class="stat-pill cyan">كيمياء <b id="squad-chem">0</b></span>
+          </div>
+          <div class="squad-controls">
+            <select id="formation-select" class="dark-select">
+              <option value="4-3-3">4-3-3 هجومية</option>
+              <option value="4-4-2">4-4-2 كلاسيك</option>
+              <option value="4-2-3-1">4-2-3-1 متوازنة</option>
+              <option value="3-2-4-1">3-2-4-1 بيب</option>
+              <option value="5-2-1-2">5-2-1-2 دفاعية</option>
+              <option value="4-5-1">4-5-1 سيطرة</option>
+            </select>
+            <button id="btn-autopick" class="btn-chip-emerald">تلقائي ⚡</button>
+          </div>
+        </div>
+
+        <div class="pitch-2d" id="pitch-2d">
+          <div class="pitch-lines">
+            <div class="p-halfway"></div>
+            <div class="p-circle"></div>
+            <div class="p-box-top"></div>
+            <div class="p-box-bot"></div>
+          </div>
+          <div id="pitch-slots" class="pitch-slots"></div>
+        </div>
+
+        <div class="match-launch-bar">
+          <button id="btn-quick-match" class="btn-primary">⚔️ ماتش محاكاة 2D</button>
+          <button id="btn-cup-match" class="btn-gold">🏆 بطولات القارات</button>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h3>خزينة لاعبيك (<span id="my-club-total">0</span>)</h3>
+            <input id="club-filter-input" class="mini-search" type="text" placeholder="ابحث في لاعبيك..." />
+          </div>
+          <div id="my-club-list" class="mini-cards-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: REALISTIC CAREER MODE (FULL LEAGUES + NO COIN EXPLOIT) -->
+      <section id="tab-career" class="tab-page">
+        <div id="career-setup-view" class="hidden">
+          <div class="page-header">
+            <div>
+              <h2>وضع المسيرة الواقعي 🏟️</h2>
+              <p class="muted-sm">دوريات كاملة ذهاب وإياب (20 فريق و38 جولة!) — ريال مدريد وبرشلونة والأهلي والزمالك والهلال وكل الكبار موجودين.</p>
+            </div>
+          </div>
+          <div class="section-card">
+            <label class="field-label">1. اختر الدوري الكامل</label>
+            <div id="career-league-chips" class="league-chips"></div>
+            <label class="field-label" style="margin-top:12px;">2. اختر النادي (<span id="career-league-count">20</span> نادي)</label>
+            <div id="career-club-picker" class="club-pick-grid tall"></div>
+          </div>
+        </div>
+
+        <div id="career-active-view" class="hidden">
+          <div class="career-banner">
+            <div class="cb-left min0">
+              <img id="car-club-logo" class="cb-crest" alt="" />
+              <div class="min0">
+                <div class="cb-league-row">
+                  <img id="car-league-logo" class="tiny-logo" alt="" />
+                  <span id="car-league-name">الدوري</span> • <span>موسم <b id="car-season">1</b></span>
+                </div>
+                <h2 id="car-club-name">—</h2>
+                <div class="cb-sub">المدرب: <b id="car-manager-name">—</b> • المركز: <b id="car-rank">#1</b></div>
+              </div>
+            </div>
+            <div class="cb-budget">
+              <span>ميزانية النادي</span>
+              <b id="car-budget">€0M</b>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button class="subtab active" data-carsub="overview">الجدول</button>
+            <button class="subtab" data-carsub="squad">تشكيلة النادي</button>
+            <button class="subtab" data-carsub="market">الانتقالات</button>
+            <button class="subtab" data-carsub="news">الميركاتو</button>
+          </div>
+
+          <div id="carsub-overview" class="carsub-pane active">
+            <div class="next-fixture-card">
+              <div class="nf-meta">الجولة <b id="car-round">1</b> من <span id="car-total-rounds">38</span> • <span id="car-played-ratio">مباريات ملعوبة: 0</span></div>
+              <div class="nf-teams">
+                <div class="nf-team">
+                  <img id="nf-home-logo" class="nf-crest" alt="" />
+                  <span id="nf-home-name">—</span>
+                </div>
+                <div class="nf-vs">VS</div>
+                <div class="nf-team">
+                  <img id="nf-away-logo" class="nf-crest" alt="" />
+                  <span id="nf-away-name">—</span>
+                </div>
+              </div>
+              <div class="nf-actions">
+                <button id="btn-car-play" class="btn-primary">⚔️ العب المباراة (2D)</button>
+                <button id="btn-car-sim" class="btn-secondary">تخطي الجولة ⏩</button>
+              </div>
+              <div class="sim-note">💡 اللعب 2D يمنحك عملات باكجات + جوائز الموسم — التخطي السريع يقدم جدول الدوري فقط.</div>
+            </div>
+
+            <div class="section-card">
+              <div class="section-head">
+                <h3>جدول الترتيب الكامل</h3>
+                <button id="btn-car-reset" class="btn-danger-sm">تغيير النادي</button>
+              </div>
+              <div class="table-wrap">
+                <table class="league-table">
+                  <thead>
+                    <tr><th>#</th><th>النادي</th><th>ل</th><th>ف</th><th>ت</th><th>خ</th><th>±</th><th>ن</th></tr>
+                  </thead>
+                  <tbody id="car-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="carsub-squad" class="carsub-pane">
+            <div class="section-card">
+              <div class="section-head">
+                <h3>قائمة الفريق (اضغط لبيع أو تفاصيل)</h3>
+                <span class="pill-emerald" id="car-squad-ovr">OVR 0</span>
+              </div>
+              <p class="muted-sm">الكارت يعرض النادي الأصلي في الحقيقة + ناديك الحالي في المسيرة.</p>
+              <div id="car-squad-grid" class="mini-cards-grid"></div>
+            </div>
+          </div>
+
+          <div id="carsub-market" class="carsub-pane">
+            <div class="section-card">
+              <div class="section-head">
+                <h3>سوق الانتقالات العالمي</h3>
+                <button id="btn-trigger-ai-window" class="btn-chip-gold">جولة ميركاتو 🔄</button>
+              </div>
+              <div class="search-row">
+                <input id="market-search" type="text" placeholder="ابحث عن لاعب (Mbappé, Courtois, Salah...)" />
+                <select id="market-pos" class="dark-select">
+                  <option value="ALL">الكل</option>
+                  <option value="GK">GK</option>
+                  <option value="CB">CB</option>
+                  <option value="LB">LB</option>
+                  <option value="RB">RB</option>
+                  <option value="CDM">CDM</option>
+                  <option value="CM">CM</option>
+                  <option value="CAM">CAM</option>
+                  <option value="LW">LW</option>
+                  <option value="RW">RW</option>
+                  <option value="ST">ST</option>
+                </select>
+              </div>
+              <div id="market-results" class="market-list"></div>
+            </div>
+          </div>
+
+          <div id="carsub-news" class="carsub-pane">
+            <div class="section-card">
+              <div class="section-head">
+                <h3>أخبار الميركاتو الذكي 📰</h3>
+                <span class="muted-sm" style="margin:0;">حسب نواقص كل فريق</span>
+              </div>
+              <div id="car-news-feed" class="news-feed"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: TROPHIES & EXPLORER -->
+      <section id="tab-comps" class="tab-page">
+        <div class="subtabs">
+          <button class="subtab active" data-expsub="trophies">الكؤوس 🏆</button>
+          <button class="subtab" data-expsub="leagues">البطولات</button>
+          <button class="subtab" data-expsub="players">موسوعة 81K</button>
+          <button class="subtab" data-expsub="clubs">الأندية</button>
+        </div>
+
+        <div id="expsub-trophies" class="expsub-pane active">
+          <div class="section-card">
+            <h3>خزينة بطولاتك وإنجازاتك</h3>
+            <div id="trophy-cabinet-grid" class="trophy-grid"></div>
+          </div>
+        </div>
+
+        <div id="expsub-leagues" class="expsub-pane">
+          <div class="section-card">
+            <div class="search-row">
+              <input id="comp-search" type="text" placeholder="ابحث في 239 دوري وبطولة..." />
+              <select id="comp-type" class="dark-select">
+                <option value="ALL">الكل</option>
+                <option value="continental">قاري</option>
+                <option value="international">دولي</option>
+                <option value="league">دوري</option>
+                <option value="domestic_cup">كأس</option>
+              </select>
+            </div>
+            <div id="comps-grid" class="comp-grid"></div>
+          </div>
+        </div>
+
+        <div id="expsub-players" class="expsub-pane">
+          <div class="section-card">
+            <div class="search-row">
+              <input id="exp-player-search" type="text" placeholder="ابحث في 81,305 لاعب حقيقي..." />
+              <select id="exp-player-tier" class="dark-select">
+                <option value="ALL">الكل</option>
+                <option value="icon">Icons (167)</option>
+                <option value="prime">Prime (39)</option>
+                <option value="legendary">أسطوري 84+</option>
+                <option value="rare">نادر 75–83</option>
+                <option value="common">عام &lt;75</option>
+              </select>
+            </div>
+            <div id="exp-player-meta" class="muted-sm" style="margin:4px 0 8px;"></div>
+            <div id="exp-player-grid" class="mini-cards-grid"></div>
+          </div>
+        </div>
+
+        <div id="expsub-clubs" class="expsub-pane">
+          <div class="section-card">
+            <input id="exp-club-search" class="full-input" type="text" placeholder="ابحث في 3,016 نادي..." />
+            <div id="exp-club-grid" class="club-pick-grid tall" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="tab-home"><span>🏠</span><small>الرئيسية</small></button>
+      <button class="nav-item" data-tab="tab-packs"><span>🎴</span><small>الباكجات</small></button>
+      <button class="nav-item" data-tab="tab-squad"><span>⚽</span><small>التشكيلة</small></button>
+      <button class="nav-item" data-tab="tab-career"><span>🏟️</span><small>المسيرة</small></button>
+      <button class="nav-item" data-tab="tab-comps"><span>🏆</span><small>البطولات</small></button>
+    </nav>
+  </div>
+
+  <!-- CINEMATIC WALKOUT FULLSCREEN ARENA -->
+  <div id="walkout-modal" class="walkout-fullscreen">
+    <div id="wo-bg-rays" class="wo-bg-rays"></div>
+    <div id="wo-particles" class="wo-particles"></div>
+    <button id="btn-wo-skip" class="wo-skip-btn">تخطي ⏭</button>
+
+    <div class="wo-center">
+      <!-- Animated Teaser Stage (Flare -> Nation -> Position -> Club) -->
+      <div id="wo-teaser-stage" class="wo-teaser-stage">
+        <div id="wo-rarity-label" class="wo-rarity-label"></div>
+        <div id="wo-reveal-box" class="wo-reveal-box"></div>
+        <div id="wo-reveal-sub" class="wo-reveal-sub"></div>
+      </div>
+
+      <!-- Final Card Reveal Stage -->
+      <div id="wo-final-stage" class="wo-final-stage hidden">
+        <div id="wo-final-banner" class="wo-final-banner"></div>
+        <div id="wo-card-holder" class="wo-card-holder"></div>
+        <div id="wo-dup-badge" class="wo-dup-badge hidden">⚠️ لديك هذه البطاقة مسبقاً</div>
+        <div class="wo-actions">
+          <button id="btn-walkout-keep" class="btn-primary btn-lg">ضم البطاقة للنادي ✓</button>
+          <button id="btn-walkout-sell" class="btn-secondary btn-full">بيع سريع (+<span id="walkout-sell-val">0</span> 🪙)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAYER DETAIL MODAL -->
+  <div id="player-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <button class="modal-close float-close" data-close="player-modal">✕</button>
+      <div id="player-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- SLOT PICKER MODAL -->
+  <div id="slot-modal" class="modal-backdrop">
+    <div class="modal-sheet tall-sheet">
+      <div class="sheet-head">
+        <h3 id="slot-modal-title">اختر لاعب للمركز</h3>
+        <button class="modal-close" data-close="slot-modal">✕</button>
+      </div>
+      <input id="slot-search" class="full-input" type="text" placeholder="ابحث في لاعبيك..." />
+      <div id="slot-picker-list" class="market-list" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- 2D MATCH SIMULATOR MODAL (WITH SPEED & LIVE STATS) -->
+  <div id="match-modal" class="modal-backdrop">
+    <div class="modal-sheet match-sheet">
+      <div class="match-comp-bar">
+        <div class="mcb-left">
+          <img id="m-comp-logo" class="tiny-logo" alt="" />
+          <span id="m-comp-name">مباراة ودية</span>
+        </div>
+        <div class="mcb-right">
+          <button id="btn-match-speed" class="speed-pill">1x</button>
+          <span class="match-clock" id="m-clock">00'</span>
+        </div>
+      </div>
+      <div class="scoreboard">
+        <div class="sb-side">
+          <img id="m-home-logo" class="sb-crest" alt="" />
+          <span id="m-home-name">فريقك</span>
+        </div>
+        <div class="sb-score"><b id="m-score-h">0</b> : <b id="m-score-a">0</b></div>
+        <div class="sb-side">
+          <img id="m-away-logo" class="sb-crest" alt="" />
+          <span id="m-away-name">الخصم</span>
+        </div>
+      </div>
+
+      <div class="live-stats-strip">
+        <span>استحواذ: <b id="ms-poss">50% - 50%</b></span>
+        <span>تسديدات: <b id="ms-shots">0 - 0</b></span>
+      </div>
+
+      <canvas id="radar-canvas" width="340" height="170" class="radar-canvas"></canvas>
+
+      <div class="tactics-bar">
+        <button class="tac-btn" data-tac="defensive">🛡️ دفاعي</button>
+        <button class="tac-btn active" data-tac="balanced">⚖️ متوازن</button>
+        <button class="tac-btn" data-tac="counter">⚡ مرتدات</button>
+        <button class="tac-btn" data-tac="attack">🔥 هجوم</button>
+      </div>
+
+      <div id="m-commentary" class="commentary-box"></div>
+
+      <div id="m-end-actions" class="hidden" style="margin-top:10px;">
+        <div id="m-reward-banner" class="reward-banner"></div>
+        <button id="btn-close-match" class="btn-primary btn-full">إنهاء ومتابعة ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURRENCY EXCHANGE MODAL -->
+  <div id="exchange-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <h3>💱 صرافة العملات</h3>
+        <button class="modal-close" data-close="exchange-modal">✕</button>
+      </div>
+      <p class="muted-sm">حوّل بين الكوينز 🪙 وجواهر الأبيكس 💎.</p>
+      <div class="ex-balance">
+        <span>🪙 <b id="ex-coins">0</b></span>
+        <span>💎 <b id="ex-gems">0</b></span>
+      </div>
+      <div class="ex-grid">
+        <button class="ex-btn" data-ex="c2g" data-amt="1000">1,000 🪙 ➜ 10 💎</button>
+        <button class="ex-btn" data-ex="c2g" data-amt="5000">5,000 🪙 ➜ 55 💎</button>
+        <button class="ex-btn" data-ex="g2c" data-amt="10">10 💎 ➜ 1,000 🪙</button>
+        <button class="ex-btn" data-ex="g2c" data-amt="50">50 💎 ➜ 5,500 🪙</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOWCASE POSTER MODAL -->
+  <div id="showcase-modal" class="modal-backdrop">
+    <div class="modal-sheet tall-sheet">
+      <div class="sheet-head">
+        <h3>📸 بطاقة التشكيلة والإنجازات</h3>
+        <button class="modal-close" data-close="showcase-modal">✕</button>
+      </div>
+      <div class="showcase-preview-wrap">
+        <canvas id="showcase-canvas" width="1080" height="1440"></canvas>
+      </div>
+      <div class="showcase-actions">
+        <button id="btn-save-showcase" class="btn-gold btn-lg">حفظ ومشاركة الصورة 📤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS & PROFILE MODAL -->
+  <div id="settings-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <h3>⚙️ البروفايل والإعدادات</h3>
+        <button class="modal-close" data-close="settings-modal">✕</button>
+      </div>
+      <div class="form-group">
+        <label>اسم المدرب (يظهر في كل الأطوار والصورة)</label>
+        <input id="set-manager-name" type="text" maxlength="24" />
+      </div>
+      <button id="btn-save-profile" class="btn-primary btn-full">حفظ الاسم ✓</button>
+      <hr class="sep" />
+      <button id="btn-refresh-assets" class="btn-secondary btn-full">إعادة تحميل كاش الشعارات 🔄</button>
+      <button id="btn-reset-save" class="btn-danger btn-full" style="margin-top:8px;">مسح التقدم والبدء من جديد 🗑️</button>
+      <div class="about-dev-box">
+        <img src="img/apex_icon.png" alt="APEX XI" class="about-icon" />
+        <div>
+          <b>APEX XI — v2.0.0</b>
+          <div class="dev-highlight">تم التطوير بواسطة محمد طارق</div>
+          <small>الحفظ التلقائي شغال في الخلفية باستمرار</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPPONENT / CONTINENTAL CUP MODAL -->
+  <div id="opponent-modal" class="modal-backdrop">
+    <div class="modal-sheet tall-sheet">
+      <div class="sheet-head">
+        <h3 id="opp-modal-title">اختر البطولة</h3>
+        <button class="modal-close" data-close="opponent-modal">✕</button>
+      </div>
+      <div id="opp-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/walkout.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/career.js"></script>
+  <script src="js/showcase.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
